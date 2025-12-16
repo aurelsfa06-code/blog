@@ -1,0 +1,531 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Kelompok 1 — Template Modern</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+<style>
+* { box-sizing: border-box; animation-duration: 0.6s; animation-timing-function: ease; }
+html,body { height:100%; }
+@keyframes fadeIn { from{opacity:0} to{opacity:1} }
+@keyframes slideInLeft { from{transform:translateX(-40px);opacity:0} to{transform:translateX(0);opacity:1} }
+@keyframes float { 0%{transform:translateY(0)}50%{transform:translateY(-8px)}100%{transform:translateY(0)} }
+@keyframes glow { 0%{box-shadow:0 0 0px rgba(91,124,250,0.5)}50%{box-shadow:0 0 18px rgba(91,124,250,0.8)}100%{box-shadow:0 0 0px rgba(91,124,250,0.5)} }
+@keyframes bounce { 0%{transform:scale(0.8);opacity:0}60%{transform:scale(1.05);opacity:1}100%{transform:scale(1)} }
+
+:root{
+  --primary: #5b7cfa;
+  --primary-dark: #3b4cca;
+  --bg-light: #eef1f7;
+  --text-light: #333;
+  --card-bg: #ffffff;
+  --glass: rgba(255,255,255,0.22);
+  --glass-dark: rgba(20,20,20,0.42);
+  --blur: 14px;
+  --sidebar-w: 230px;
+}
+
+body { 
+  margin:0; 
+  font-family:'Poppins',sans-serif; 
+  background:#0b0b0c; 
+  color:#eaeaea;
+  transition: background .35s ease, color .35s ease; 
+  animation:fadeIn .8s ease;
+}
+
+/* DARK MODE */
+body.theme-dark {
+  background: #0b0b0c; 
+  color: #eaeaea;
+  --card-bg: #111214;
+  --glass: rgba(0,0,0,0.35);
+}
+
+/* GLOSSY MODE */
+body.theme-glass {
+  background: linear-gradient(180deg, rgba(240,244,255,0.06), rgba(230,236,255,0.02));
+  color: var(--text-light);
+  --card-bg: rgba(255,255,255,0.08);
+  --glass: rgba(255,255,255,0.12);
+}
+
+header {
+  padding: 64px 24px;
+  text-align:center;
+  background: linear-gradient(120deg,var(--primary),var(--primary-dark));
+  color: #fff;
+  border-bottom-left-radius: 22px;
+  border-bottom-right-radius: 22px;
+  position: relative;
+  overflow: hidden;
+  animation: float 4s ease-in-out infinite;
+}
+
+header h1 { margin:0; font-size:28px; font-weight:700; letter-spacing:.2px; }
+header p { margin:8px 0 0; opacity:.95; }
+
+.header-controls {
+  margin-top:14px;
+  display:flex;
+  gap:8px;
+  justify-content:center;
+  flex-wrap:wrap;
+}
+
+.theme-btn {
+  padding:10px 14px; 
+  border-radius:10px; 
+  border:none; 
+  cursor:pointer;
+  font-weight:600; 
+  background:#fff; 
+  color:var(--primary-dark); 
+  transition:transform .18s ease;
+}
+.theme-btn:hover { transform: translateY(-3px); box-shadow:0 6px 18px rgba(0,0,0,0.08); }
+.theme-btn.active { box-shadow:0 8px 28px rgba(59,76,202,0.18); transform:scale(1.02); }
+
+.sidebar {
+  width: var(--sidebar-w);
+  height: 100vh;
+  position: fixed;
+  left: 0;
+  top: 0;
+  padding: 22px;
+  background: var(--glass);
+  backdrop-filter: blur(var(--blur));
+  border-right: 1px solid rgba(255,255,255,0.12);
+  display:flex; flex-direction:column; gap:12px;
+  transition: transform .45s ease, opacity .45s ease, background .35s ease;
+  z-index: 110;
+  animation: slideInLeft .65s ease;
+}
+
+.sidebar .brand { font-weight:700; font-size:18px; color:var(--primary-dark); margin-bottom:6px; }
+
+body.theme-dark .sidebar { background: var(--glass-dark); border-right-color: rgba(255,255,255,0.04); color:#ddd; }
+
+.sidebar.hidden { 
+  transform: translateX(calc(-1 * (var(--sidebar-w) + 20px))); 
+  opacity:0; 
+  pointer-events:none; }
+
+.menu-item { cursor:pointer; }
+.menu-item a { 
+  display:block; text-decoration:none; padding:10px 12px; border-radius:10px; 
+  font-weight:600; color:inherit; transition: all .22s ease; 
+}
+.menu-item a:hover { background: var(--primary); color:#fff; transform: translateX(6px); }
+
+.dropdown { 
+  max-height:0; overflow:hidden; margin-left:8px; 
+  transition: max-height .35s ease, opacity .3s ease; opacity:0; 
+}
+.dropdown.open { opacity:1; }
+
+#toggleBtn {
+  position: fixed;
+  top: 18px;
+  left: calc(var(--sidebar-w) + 30px);
+  padding:10px 16px;
+  border-radius: 10px;
+  background: var(--primary);
+  color:#fff; border: none; font-weight:600; cursor:pointer;
+  transition: left .45s ease, transform .18s ease;
+  z-index: 130;
+  box-shadow: 0 8px 20px rgba(59,76,202,0.14);
+  animation: bounce .8s ease;
+}
+#toggleBtn:hover { transform: scale(1.03); }
+#toggleBtn.move { left: 20px !important; }
+
+#toggleBtn .hamb { 
+  display:inline-block; margin-right:8px; width:16px; height:2px; 
+  background:#fff; position:relative; 
+}
+#toggleBtn .hamb::after, #toggleBtn .hamb::before { 
+  content:''; position:absolute; left:0; right:0; height:2px; background:#fff; 
+}
+#toggleBtn .hamb::before { top:-6px } 
+#toggleBtn .hamb::after { top:6px }
+
+.main { 
+  margin-left: var(--sidebar-w); 
+  padding: 36px; 
+  transition: margin-left .45s ease; 
+  min-height:100vh; 
+}
+.main.full { margin-left: 0 !important; }
+
+.title { 
+  text-align:center; font-size:32px; margin-bottom:22px; 
+  font-weight:700; color:var(--primary-dark); 
+}
+
+.grid {
+  display:grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px,1fr));
+  gap:28px;
+  align-items:start;
+  max-width:1100px;
+  margin: 0 auto;
+}
+
+.card {
+  background: var(--card-bg);
+  padding:20px;
+  border-radius:18px;
+  text-align:center;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.06);
+  transition: transform .28s ease, box-shadow .28s ease;
+}
+body.theme-dark .card { box-shadow: 0 8px 20px rgba(0,0,0,0.45); }
+.card:hover { transform: translateY(-10px) scale(1.02); box-shadow: 0 18px 40px rgba(91,124,250,0.12); animation: glow 1.4s infinite; }
+
+.card img { width:120px; height:120px; border-radius:50%; object-fit:cover; margin-bottom:12px; cursor:pointer; }
+
+.about-text, .contact-text { text-align:center; font-size:17px; max-width:760px; margin: 0 auto; line-height:1.7; }
+
+footer { 
+  margin-top:40px; padding:18px; text-align:center; background:var(--primary-dark); 
+  color:#fff; border-radius:14px; max-width:1000px; margin-left:auto; margin-right:auto; 
+}
+
+@media (max-width:920px){
+  #toggleBtn { left: 16px; top: 14px; }
+  .main { padding:20px; }
+  .title { font-size:26px; }
+}
+
+.hidden-el { visibility:hidden; height:0; }
+
+
+/* ===========================
+      POPUP IMAGE MODAL
+=========================== */
+.img-modal {
+  display: none;
+  position: fixed;
+  z-index: 9999;
+  padding-top: 80px;
+  left: 0; top: 0;
+  width: 100%; height: 100%;
+  background-color: rgba(0,0,0,0.85);
+  backdrop-filter: blur(4px);
+  animation: fadeIn .4s ease;
+}
+
+.img-modal img {
+  margin: auto;
+  display: block;
+  max-width: 80%;
+  max-height: 80vh;
+  border-radius: 14px;
+  animation: zoom .4s ease;
+}
+
+@keyframes zoom {
+  from { transform: scale(0.6); opacity: 0; }
+  to   { transform: scale(1); opacity: 1; }
+}
+
+.close-modal {
+  position: absolute;
+  top: 20px;
+  right: 35px;
+  color: #fff;
+  font-size: 40px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: 0.3s;
+}
+.close-modal:hover { color: var(--primary); }
+
+#caption {
+  text-align: center;
+  color: #fff;
+  margin-top: 12px;
+  font-size: 18px;
+  animation: fadeIn .5s ease;
+}
+
+</style>
+</head>
+
+<body class="theme-dark">
+
+<header>
+  <h1>Kelompok 1</h1>
+  <p>Selamat datang di blog modern kelompok kami!</p>
+
+  <div class="header-controls">
+    <button class="theme-btn" id="btn-toggle-theme">Switch Theme</button>
+  </div>
+</header>
+
+<div class="sidebar" id="sidebar">
+  <div class="brand">Kelompok 1</div>
+
+  <div class="menu-item" onclick="toggleMenu('anggotaDrop')">
+    <a href="javascript:void(0)">Anggota</a>
+  </div>
+  <div class="dropdown" id="anggotaDrop">
+    <a href="#anggota">Daftar Anggota</a>
+  </div>
+
+  <div class="menu-item" onclick="toggleMenu('aboutDrop')">
+    <a href="javascript:void(0)">About</a>
+  </div>
+  <div class="dropdown" id="aboutDrop">
+    <a href="#about">Tentang Kelompok</a>
+  </div>
+
+   <div class="menu-item" onclick="toggleMenu('DMSDrop')">
+    <a href="javascript:void(0)">DMS</a>
+  </div>
+  <div class="dropdown" id="DMSDrop">
+    <a href="#DMS">Materi DMS</a>
+  </div>
+
+  <div class="menu-item" onclick="toggleMenu('contactDrop')">
+    <a href="javascript:void(0)">Contact</a>
+  </div>
+  <div class="dropdown" id="contactDrop">
+    <a href="#contact">Hubungi Kami</a>
+  </div>
+
+  <div class="menu-item" onclick="toggleMenu('galleryDrop')">
+    <a href="javascript:void(0)">Gallery</a>
+  </div>
+  <div class="dropdown" id="galleryDrop">
+    <a href="#gallery">Lihat Gallery</a>
+  </div>
+</div>
+
+<button id="toggleBtn">
+  <span class="hamb"></span>
+  <span id="toggleText">Hide Menu</span>
+</button>
+
+<div class="main" id="main">
+
+  <section id="anggota">
+    <div class="title">Daftar Anggota</div>
+
+    <div class="grid">
+      <div class="card"><img src="ILFAN.jpeg"><h3>M. Ilfan Fahmi</h3><p>202511025</p></div>
+      <div class="card"><img src="AUREL.jpeg"><h3>Aurel Syahrani F. Az-Zahra</h3><p>202511020</p></div>
+      <div class="card"><img src="TIAN.jpeg"><h3>Fernanda Septian Rozy</h3><p>202511015</p></div>
+      <div class="card"><img src="GLORIA.jpeg"><h3>Gloria P. Sengkey</h3><p>202511072</p></div>
+      <div class="card"><img src="DZAKY.jpeg"><h3>Dzaky Bintang R. Saputra</h3><p>202511009</p></div>
+      <div class="card"><img src="ANA.jpeg"><h3>Watiana</h3><p>202511023p></div>
+      <div class="card"><img src="SYAHRUL.jpeg"><h3>Muhammad Syahrul</h3><p>202511006</p></div>
+      <div class="card"><img src="NATAN.jpeg"><h3>Imanuel Y. S. Dimomonmau</h3><p>202511002</p></div>
+    </div>
+  </section>
+
+  <section id="about" style="margin-top:34px;">
+    <div class="title">About</div>
+    <p class="about-text">
+      Kami adalah Kelompok 1 yang terdiri dari 8 anggota. Website ini dibuat
+      untuk menampilkan profil, dokumentasi, serta informasi mengenai kegiatan
+      dan tugas yang kami kerjakan.
+
+    </p>
+  </section>
+
+  <section id="Materi DMS" style="margin-top:34px;">
+    <div class="title">Materi DMS</div>
+    <p class="Materi DMS-text">
+    <a href="https://drive.google.com/folderview?id=1lKjLFrGGkwdotCTUx22j97v4VesvI-Zl">MATERI DMS</a>
+    </p>
+  </section>
+  <section id="DMS" style="margin-top:34px;">
+    <div class="title"></div>
+    <div class="grid">
+      <div class="card"><img src="1.jpeg"><p>Foto 1</p></div>
+      <div class="card"><img src="2.jpeg"><p>Foto 2</p></div>
+      <div class="card"><img src="3.jpeg"><p>Foto 3</p></div>
+      <div class="card"><img src="4.jpeg"><p>Foto 4</p></div>
+      <div class="card"><img src="5.jpeg"><p>Foto 5</p></div>
+      <div class="card"><img src="6.jpeg"><p>Foto 6</p></div>
+    </div>
+  </section>
+
+    <section id="langkah-langkah" style="margin-top:34px;">
+    <div class="title">Langkah-Langkah</div>
+    <p class="about-text">
+ <a href="https://youtu.be/FCCtN7AUIPs">Video Tutorial</a>
+      berikut adalah tata cara langkah-langkahnya
+    </p>
+  </section>
+
+    <section id="langkah-langkah" style="margin-top:34px;">
+    <div class="title"></div>
+   <div class="Grid">
+      <div class="card"><img src="ss.jpg"><p></p></div>
+    </div>
+  </section>
+
+
+  <section id="contact" style="margin-top:34px;">
+    <div class="title">Contact</div>
+    <p class="contact-text">
+      Hubungi kami melalui email:<br>
+      <b>kelompok1@gmail.com</b>
+    </p>
+  </section>
+
+  <section id="gallery" style="margin-top:34px;">
+    <div class="title">Gallery</div>
+    <div class="grid">
+      <div class="card"><img src="1 (1).jpeg"><p>Foto 1</p></div>
+      <div class="card"><img src="1 (3).jpeg"><p>Foto 2</p></div>
+      <div class="card"><img src="1 (2).jpeg"><p>Foto 3</p></div>
+    </div>
+  </section>
+
+  <footer>
+    © 2025 Kelompok Kami
+  </footer>
+</div>
+
+
+<!-- ================================
+     POPUP IMAGE MODAL (HTML)
+================================ -->
+<div id="imgModal" class="img-modal">
+  <span class="close-modal">&times;</span>
+  <img class="modal-content" id="modalImg">
+  <div id="caption"></div>
+</div>
+
+
+
+<script>
+const sidebar = document.getElementById('sidebar');
+const toggleBtn = document.getElementById('toggleBtn');
+const main = document.getElementById('main');
+const toggleText = document.getElementById('toggleText');
+
+toggleBtn.addEventListener('click', () => {
+  const hidden = sidebar.classList.toggle('hidden');
+  main.classList.toggle('full');
+  toggleBtn.classList.toggle('move');
+
+  if (hidden) {
+    toggleText.innerText = 'Show Menu';
+  } else {
+    toggleText.innerText = 'Hide Menu';
+  }
+});
+
+function initSidebarState(){
+  if (window.innerWidth <= 920) {
+    sidebar.classList.add('hidden');
+    main.classList.add('full');
+    toggleBtn.classList.add('move');
+    toggleText.innerText = 'Show Menu';
+  } else {
+    sidebar.classList.remove('hidden');
+    main.classList.remove('full');
+    toggleBtn.classList.remove('move');
+    toggleText.innerText = 'Hide Menu';
+  }
+}
+window.addEventListener('resize', initSidebarState);
+window.addEventListener('load', initSidebarState);
+
+function toggleMenu(id) {
+  const dropdown = document.getElementById(id);
+  document.querySelectorAll('.dropdown').forEach(d => {
+    if (d !== dropdown) {
+      d.style.maxHeight = '0px';
+      d.classList.remove('open');
+    }
+  });
+
+  if (!dropdown.classList.contains('open')) {
+    dropdown.style.maxHeight = dropdown.scrollHeight + 'px';
+    dropdown.classList.add('open');
+  } else {
+    dropdown.style.maxHeight = '0px';
+    dropdown.classList.remove('open');
+  }
+}
+
+const toggleThemeBtn = document.getElementById('btn-toggle-theme');
+
+let currentTheme = localStorage.getItem('site-theme') || 'dark';
+applyTheme(currentTheme);
+
+toggleThemeBtn.addEventListener('click', () => {
+  currentTheme = (currentTheme === 'dark') ? 'glass' : 'dark';
+  applyTheme(currentTheme);
+  try { localStorage.setItem('site-theme', currentTheme); } catch(e){}
+});
+
+function applyTheme(theme) {
+  document.body.classList.remove('theme-dark', 'theme-glass');
+
+  if (theme === 'dark') {
+    document.body.classList.add('theme-dark');
+    toggleThemeBtn.innerText = "Switch to Light";
+  } else {
+    document.body.classList.add('theme-glass');
+    toggleThemeBtn.innerText = "Switch to Dark";
+  }
+}
+
+document.addEventListener('keydown', (e) => {
+  if(e.key === 'Escape') {
+    document.querySelectorAll('.dropdown').forEach(d => {
+      d.style.maxHeight = '0px';
+      d.classList.remove('open');
+    });
+  }
+});
+
+
+/* =========================
+      POPUP IMAGE JS FIX
+========================= */
+
+const modal = document.getElementById("imgModal");
+const modalImg = document.getElementById("modalImg");
+const caption = document.getElementById("caption");
+
+// Semua gambar card (anggota + gallery)
+document.querySelectorAll(".card img").forEach(img => {
+  img.addEventListener("click", () => {
+    modal.style.display = "block";
+    modalImg.src = img.src;
+
+    // caption untuk anggota → pakai <h3>
+    let h3 = img.parentElement.querySelector("h3");
+
+    // caption untuk gallery → pakai <p>
+    let p = img.parentElement.querySelector("p");
+
+    caption.innerText = h3?.innerText || p?.innerText || "";
+  });
+});
+
+// tombol close (X)
+document.querySelector(".close-modal").onclick = () => {
+  modal.style.display = "none";
+};
+
+// klik area gelap = close
+modal.onclick = (e) => {
+  if (e.target === modal) modal.style.display = "none";
+};
+
+</script>
+
+</body>
+</html>
